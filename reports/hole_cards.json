@@ -1,0 +1,34 @@
+{
+  "real": {
+    "views": 4,
+    "both_read": 4,
+    "asked": 0,
+    "wrong": 0,
+    "corner_error_px": {
+      "mean": 1.74,
+      "worst": 2.29
+    },
+    "median_ms": 32.4
+  },
+  "resolution": {
+    "2560x1080": {
+      "both_read": 4,
+      "asked": 0,
+      "wrong": 0
+    },
+    "1920x810": {
+      "both_read": 4,
+      "asked": 0,
+      "wrong": 0
+    }
+  },
+  "jitter": {
+    "views": 1000,
+    "seed": 0,
+    "both_read": 1000,
+    "asked": 0,
+    "wrong": 0,
+    "corners_found_within_8px": 0.9995,
+    "median_corner_error_px": 1.7
+  }
+}
