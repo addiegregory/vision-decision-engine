@@ -6,6 +6,9 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Added
+- Hole-card locator: ink-blob proposals for each corner index, verified by the CNN, so both of the player's cards are read from the screenshot. Benchmark in `reports/hole_cards.json`.
+
 ## [1.2.0]
 
 ### Added

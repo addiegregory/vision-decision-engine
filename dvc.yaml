@@ -64,3 +64,15 @@ stages:
     metrics:
       - reports/equity.json:
           cache: false
+
+  benchmark_hole_cards:
+    cmd: python -m rdr2_advisor.ml.benchmark_hole_cards
+    deps:
+      - data/hole_card_points.csv
+      - rdr2_advisor/ml/hole_cards.py
+      - rdr2_advisor/ml/benchmark_hole_cards.py
+      - rdr2_advisor/ml/models/card_reader.onnx
+      - rdr2_advisor/ml/models/card_reader.json
+    metrics:
+      - reports/hole_cards.json:
+          cache: false
