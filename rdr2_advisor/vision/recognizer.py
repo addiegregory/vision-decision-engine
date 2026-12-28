@@ -42,6 +42,7 @@ UNKNOWN = "unknown"
 # A card back is blue and matches the back template.
 BACK_MIN_BLUE_SHARE = 0.40
 BACK_MIN_SCORE = 0.70
+BACK_BLUR = 2   # pixels; see back_score
 
 # Cream paper covers most of a face-up card (about 80%) and almost none of a
 # back or of the scene behind a hidden HUD.
@@ -90,8 +91,13 @@ def paper_share(slot):
 
 
 def back_score(slot, back_template):
-    """How closely a slot matches the card-back image (about -1 to 1)."""
-    score = cv2.matchTemplate(slot, back_template, cv2.TM_CCOEFF_NORMED)[0, 0]
+    """How closely a slot matches the card-back image (about -1 to 1).
+
+    Both are blurred first: on a small screen the back's fine pattern is lost,
+    but its overall layout still matches.
+    """
+    blurred = [cv2.GaussianBlur(image, (0, 0), BACK_BLUR) for image in (slot, back_template)]
+    score = cv2.matchTemplate(*blurred, cv2.TM_CCOEFF_NORMED)[0, 0]
 
     return float(score) if np.isfinite(score) else 0.0
 

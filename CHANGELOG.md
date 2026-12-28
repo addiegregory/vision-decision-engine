@@ -8,6 +8,10 @@ Notable changes to this project. The format follows
 
 ### Added
 - Hole-card locator: ink-blob proposals for each corner index, verified by the CNN, so both of the player's cards are read from the screenshot. Benchmark in `reports/hole_cards.json`.
+- One-call table scan (`python -m rdr2_advisor.scan shot.png`): reads both hole cards and the board, turns impossible tables (a card seen twice, a face-down card before a dealt one) into questions. Benchmark in `reports/scan.json`.
+
+### Fixed
+- Card backs are matched after a light blur, so they are still recognized on smaller screens (they were missed at 1920x810).
 
 ## [1.2.0]
 
