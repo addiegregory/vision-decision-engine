@@ -76,3 +76,15 @@ stages:
     metrics:
       - reports/hole_cards.json:
           cache: false
+
+  benchmark_scan:
+    cmd: python -m rdr2_advisor.scan --benchmark
+    deps:
+      - data/labels.csv
+      - rdr2_advisor/scan.py
+      - rdr2_advisor/ml/hole_cards.py
+      - rdr2_advisor/vision/recognizer.py
+      - rdr2_advisor/ml/models/card_reader.onnx
+    metrics:
+      - reports/scan.json:
+          cache: false
